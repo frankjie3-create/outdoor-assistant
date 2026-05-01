@@ -225,7 +225,10 @@ function addMessage(role, content) {
 
   const bubble = document.createElement('div');
   bubble.className = 'bubble';
-  bubble.innerHTML = content.replace(/\n/g, '<br>');
+ bubble.innerHTML = content
+  .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+  .replace(/\*(.*?)\*/g, '<em>$1</em>')
+  .replace(/\n/g, '<br>');
 
   msg.appendChild(avatar);
   msg.appendChild(bubble);
